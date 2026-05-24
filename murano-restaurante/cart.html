@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murano - Mi Carrito</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0d3f56;
+            --secondary: #d4af37;
+            --danger: #c94c4c;
+            --success: #2f8a52;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #0c2f45 0%, #1f4e67 30%, #a5c6d8 85%);
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 18px 0;
+            background: rgba(10, 43, 59, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .nav-inner {
+            width: min(1180px, calc(100% - 30px));
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .brand {
+            color: #f9f1c9;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: rgba(249,241,201,0.9);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: rgba(249,241,201,0.9);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 30px));
+            margin: 0 auto;
+            padding: 40px 0 60px;
+        }
+
+        .cart-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .cart-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--primary);
+        }
+
+        .btn-continuar {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-continuar:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: rgba(13, 63, 86, 0.05);
+            color: var(--primary);
+        }
+
+        .product-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-control button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: var(--secondary);
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity-control button:hover {
+            background: #c49b1a;
+        }
+
+        .btn-remove {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            background: rgba(13, 63, 86, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            border-top: 2px solid var(--secondary);
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-checkout {
+            background: linear-gradient(135deg, var(--secondary), #f0d48c);
+            color: var(--primary);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .btn-checkout:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212,175,55,0.4);
+        }
+
+        .btn-checkout:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        /* Modal de dirección */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-submit {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            width: 100%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                padding: 15px;
+            }
+            th, td {
+                padding: 8px;
+            }
+            .product-img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="brand">Murano<span>RESTAURANTE-BAR</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="menu.html">Menú</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="reservas.html">Reservas</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="cart-container">
+            <div class="cart-header">
+                <h1><i class="fa-solid fa-cart-shopping"></i> Mi Carrito</h1>
+                <a href="menu.html" class="btn-continuar"><i class="fa-solid fa-arrow-left"></i> Seguir comprando</a>
+            </div>
+
+            <div id="cartContent">
+                <!-- El contenido del carrito se cargará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de dirección de envío -->
+    <div id="addressModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-location-dot"></i> Información de envío</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="addressForm">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="clienteNombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono de contacto</label>
+                    <input type="tel" id="clienteTelefono" required>
+                </div>
+                <div class="form-group">
+                    <label>Dirección de envío</label>
+                    <textarea id="clienteDireccion" placeholder="Calle, número, barrio, referencias..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Método de pago</label>
+                    <select id="metodoPago" required>
+                        <option value="">Seleccione...</option>
+                        <option value="efectivo">Efectivo contra entrega</option>
+                        <option value="tarjeta">Tarjeta (datos en WhatsApp)</option>
+                        <option value="transferencia">Transferencia bancaria</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-check-circle"></i> Confirmar pedido
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8080/api';
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem('murano_cart')) || [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('murano_cart', JSON.stringify(cart));
+        }
+
+        function updateQuantity(id, delta) {
+            const cart = getCart();
+            const item = cart.find(c => c.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    const index = cart.indexOf(item);
+                    cart.splice(index, 1);
+                }
+                saveCart(cart);
+                renderCart();
+            }
+        }
+
+        function removeFromCart(id) {
+            let cart = getCart();
+            cart = cart.filter(c => c.id !== id);
+            saveCart(cart);
+            renderCart();
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById('cartContent');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>¡Agrega productos desde nuestro menú!</p>
+                        <a href="menu.html" class="btn-continuar" style="display: inline-block; margin-top: 20px;">
+                            Ver menú
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            let html = `
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            cart.forEach(item => {
+                html += `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <img src="${item.img}" class="product-img" alt="${item.name}">
+                                <strong>${item.name}</strong>
+                            </div>
+                        </td>
+                        <td>$${item.price.toLocaleString()}</td>
+                        <td>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td>$${(item.price * item.quantity).toLocaleString()}</td>
+                        <td>
+                            <button class="btn-remove" onclick="removeFromCart(${item.id})">
+                                <i class="fa-solid fa-trash"></i> Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-summary-row">
+                        <span>Subtotal:</span>
+                        <span>$${total.toLocaleString()}</span>
+                    </div>
+                    <div class="cart-summary-row cart-total">
+                        <span>TOTAL:</span>
+                        <span>$${total.toLocaleString()}</span>
+                    </div>
+                </div>
+                <button class="btn-checkout" onclick="openAddressModal()">
+                    <i class="fa-solid fa-truck"></i> Proceder al envío
+                </button>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function openAddressModal() {
+            const cart = getCart();
+            if (cart.length === 0) return;
+            document.getElementById('addressModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('addressModal').style.display = 'none';
+        }
+
+        async function confirmarPedido(event) {
+            event.preventDefault();
+            
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('No hay productos en el carrito');
+                return;
+            }
+            
+            const nombre = document.getElementById('clienteNombre').value.trim();
+            const telefono = document.getElementById('clienteTelefono').value.trim();
+            const direccion = document.getElementById('clienteDireccion').value.trim();
+            const metodoPago = document.getElementById('metodoPago').value;
+            
+            if (!nombre || !telefono || !direccion || !metodoPago) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const productos = cart.map(item => `${item.name} x${item.quantity}`).join(', ');
+            
+            const usuario = JSON.parse(localStorage.getItem('usuario') || '{}');
+            
+            const pedidoData = {
+                idPedido: "ORD-" + Date.now(),
+                clienteNombre: nombre,
+                clienteEmail: usuario.email || 'cliente@murano.com',
+                clienteTelefono: telefono,
+                direccionEnvio: direccion,
+                metodoPago: metodoPago,
+                total: total,
+                productos: productos,
+                items: cart,
+                estado: 'pendiente'
+            };
+            
+            try {
+                // Guardar en localStorage (respaldo)
+                const pedidos = JSON.parse(localStorage.getItem('murano_pedidos')) || [];
+                pedidos.push(pedidoData);
+                localStorage.setItem('murano_pedidos', JSON.stringify(pedidos));
+                
+                // Guardar en backend (si está disponible)
+                try {
+                    const response = await fetch(`${API_URL}/pedidos`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            idPedido: pedidoData.idPedido,
+                            clienteNombre: nombre,
+                            clienteEmail: usuario.email || 'cliente@murano.com',
+                            clienteTelefono: telefono,
+                            direccionEnvio: direccion,
+                            metodoPago: metodoPago,
+                            total: total,
+                            productos: productos,
+                            estado: 'pendiente'
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        console.log('Pedido guardado en el servidor');
+                    }
+                } catch (error) {
+                    console.log('Backend no disponible, pedido guardado localmente');
+                }
+                
+                // Limpiar carrito
+                localStorage.removeItem('murano_cart');
+                
+                // Mostrar resumen
+                const mensaje = `✅ ¡PEDIDO CONFIRMADO!\n\n📋 Número: ${pedidoData.idPedido}\n👤 Cliente: ${nombre}\n📍 Dirección: ${direccion}\n📞 Teléfono: ${telefono}\n💳 Pago: ${metodoPago}\n💰 Total: $${total.toLocaleString()}\n\n🛵 Tu pedido será enviado pronto.\n\nSe enviará un WhatsApp de confirmación.`;
+                alert(mensaje);
+                
+                // Limpiar formulario y cerrar modal
+                document.getElementById('addressForm').reset();
+                closeModal();
+                renderCart();
+                
+                // Redirigir al menú
+                window.location.href = 'menu.html';
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al procesar el pedido. Intenta de nuevo.');
+            }
+        }
+        
+        document.getElementById('addressForm').addEventListener('submit', confirmarPedido);
+        
+        // Cerrar modal haciendo clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('addressModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+
+</body>
+</html>

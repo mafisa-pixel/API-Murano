@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murano Restaurante</title>
+    <link rel="stylesheet" href="public/css/style.css">
+    
+    <style>
+        /* Estilos adicionales para el botón de cerrar sesión */
+        .btn-logout {
+            background: transparent;
+            border: 2px solid rgba(212, 175, 55, 0.6);
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: all 0.4s;
+            color: #f9f1c9;
+            text-decoration: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .btn-logout:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: var(--secondary);
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <div class="brand">Murano<span>RESTAURANTE-BAR</span></div>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Inicio</a>
+                <a href="menu.html">Menú</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="reservas.html">Reservas</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+            <div class="nav-actions">
+                <!-- Botón de Cerrar Sesión -->
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i>Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero-section">
+            <div class="hero-grid">
+                <div>
+                    <p class="hero-note">RESTAURANTE BAR</p>
+                    <h1>¡Buen día, <span class="highlight-gold">Navegante!</span></h1>
+                    <p>Descubre los sabores del mar en un ambiente único y elegante inspirado por Murano.</p>
+                    <div class="hero-cta">
+                        <a href="menu.html" class="btn-explore">Explorar Menú</a>
+                        <a href="reservas.html" class="btn-reserve-hero">Reservar Mesa</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrap">
+                    <img class="hero-image" src="public/images/comida gourmet.jpeg" alt="Plato marino">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Script para manejar el cierre de sesión -->
+    <script>
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            // Eliminar el usuario actual del localStorage
+            localStorage.removeItem('murano_current_user');
+            
+            // Redirigir al login
+            window.location.href = 'login.html';
+        });
+    </script>
+<script src="mainbackend.js"></script>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="menu.html">Menú</a>
+    <a href="reservas.html">Reservas</a>
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="register.html" id="registerLink">Registro</a>
+    <a href="#" id="perfilLink" style="display:none;" onclick="cerrarSesion()">Cerrar Sesión</a>
+</nav>
+
+</body>
+</html>

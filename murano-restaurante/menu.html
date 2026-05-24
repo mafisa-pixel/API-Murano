@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murano - Nuestro Menú</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0d3f56;
+            --secondary: #d4af37;
+            --surface: rgba(255, 255, 255, 0.95);
+            --text: #102830;
+            --muted: #617d88;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #0c2f45 0%, #1f4e67 30%, #a5c6d8 85%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(10, 43, 59, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .nav-inner {
+            width: min(1180px, calc(100% - 30px));
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .brand {
+            color: #f9f1c9;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: rgba(249,241,201,0.9);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(249,241,201,0.9);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #f9f1c9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-icon:hover {
+            background: rgba(212,175,55,0.3);
+            color: var(--secondary);
+        }
+
+        .cart-count {
+            background: #c94c4c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 30px));
+            margin: 0 auto;
+            padding: 24px 0 60px;
+        }
+
+        .title-cursive {
+            font-family: 'Cormorant Garamond', serif;
+            color: #fff;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .main-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .filter-column {
+            flex: 0 0 200px;
+        }
+
+        .filter-container {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 20px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-container h6 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .filter-btn {
+            background: rgba(10, 43, 59, 0.2);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 40px;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 6px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(212, 175, 55, 0.3);
+            color: var(--secondary);
+        }
+
+        .menu-column {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        #menuContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 16px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .menu-content h6 {
+            color: var(--primary);
+            margin: 10px 0 5px;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .price-tag {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, var(--secondary), #f0d48c);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-add:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 992px) {
+            .filter-column {
+                flex: 0 0 100%;
+            }
+            .filter-container {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="brand">Murano<span>RESTAURANTE-BAR</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="menu.html" class="active">Menú</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="reservas.html">Reservas</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+            <a href="cart.html" class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCountHeader">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="main-layout">
+            <div class="filter-column">
+                <div class="filter-container">
+                    <h6>Filtrar por</h6>
+                    <div id="filterGroup">
+                        <button class="filter-btn active" data-filter="all">Todos</button>
+                        <button class="filter-btn" data-filter="encanto">Encanto Murano</button>
+                        <button class="filter-btn" data-filter="infantil">Murano Infantil</button>
+                        <button class="filter-btn" data-filter="ejecutivo">Almuerzo Ejecutivo</button>
+                        <button class="filter-btn" data-filter="mar">Murano y Mar</button>
+                        <button class="filter-btn" data-filter="tierra">Murano y Tierra</button>
+                        <button class="filter-btn" data-filter="bebidas">Bebidas</button>
+                        <button class="filter-btn" data-filter="cervezas">Cervezas</button>
+                        <button class="filter-btn" data-filter="micheladas">Micheladas</button>
+                        <button class="filter-btn" data-filter="sodas">Sodas</button>
+                        <button class="filter-btn" data-filter="postres">Postres</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-column">
+                <h2 class="title-cursive">Nuestra Carta</h2>
+                <div id="menuContainer">
+                    <p style="color: rgba(255,255,255,0.7); text-align: center;">Cargando deliciosos platos...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ===================== DATOS DEL MENÚ COMPLETO =====================
+        const menuData = [
+            // ===== ENCANTO MURANO (1-4) =====
+            { id: 1, name: "Queso frito", desc: "4 porciones de queso frito", price: 16000, category: "encanto", img: "https://www.recetas-nicaragua.com/base/stock/Recipe/queso-frito/queso-frito_web.jpg" },
+            { id: 2, name: "Bofe", desc: "200 gr con 4 patacones", price: 16000, category: "encanto", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSOT7aIkcHrpBjNPwrQluekhgSNfddkTjOSA&s" },
+            { id: 3, name: "Ceviche de chicharrón", desc: "200 gr con 4 patacones", price: 25000, category: "encanto", img: "https://cdn7.kiwilimon.com/brightcove/10519/640x640/10519.jpg.webp" },
+            { id: 4, name: "Hígado de res", desc: "200 gr con 4 patacones", price: 25000, category: "encanto", img: "https://rumbameats.com/wp-content/uploads/2023/04/Liver-with-Onions-Higado-Encebollado-Smart-Little-Cookie-8_680x544_acf_cropped.jpg" },
+
+            // ===== MURANO INFANTIL (5-6) =====
+            { id: 5, name: "Deditos de pescado", desc: "250 gr, papitas, salsa de la casa", price: 28000, category: "infantil", img: "https://images.squarespace-cdn.com/content/v1/64c58e1fde62886ac69f49d8/9e89a309-d59f-4266-83b1-3d31d2739f49/receta-deditos-de-pescado-fish-and-chips-para-nin%CC%83os-regreso-al-colegio-el-salvador-capitan-marisco-mariscos-frescos-a-domicilio.jpg" },
+            { id: 6, name: "Deditos de pollo", desc: "250 gr, papitas, salsa de la casa", price: 25000, category: "infantil", img: "https://www.plumrose.com.ec/images/com_yoorecipe/img_preview/15769.jpg" },
+
+            // ===== ALMUERZO EJECUTIVO (7-13) =====
+            { id: 7, name: "Ejecutivo con res", desc: "Arroz, ensalada, patacón, consomé y guarapo", price: 24000, category: "ejecutivo", img: "public/images/plato ejecutivo res.png" },
+            { id: 8, name: "Ejecutivo con cerdo", desc: "Arroz, ensalada, patacón, consomé y guarapo", price: 24000, category: "ejecutivo", img: "public/images/plato ejecutivo cerdo.PNG" },
+            { id: 9, name: "Ejecutivo pollo a la plancha", desc: "Arroz, ensalada, patacón, consomé y guarapo", price: 24000, category: "ejecutivo", img: "https://i.pinimg.com/564x/c1/3b/b4/c13bb452e86acaf585bd45bc3f689519.jpg" },
+            { id: 10, name: "Ejecutivo con chicharrón", desc: "Arroz, ensalada, patacón, consomé y guarapo", price: 24000, category: "ejecutivo", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSim5nHgS-U6V8K7hiTEvmjsIsnIAdD4ZKhQw&s" },
+            { id: 11, name: "Ejecutivo con chorizo", desc: "Arroz, ensalada, patacón, consomé y guarapo", price: 24000, category: "ejecutivo", img: "https://cloudfront-eu-central-1.images.arcpublishing.com/prisaradio/GOEOQLXCQVJWZN754EP22QXMZU.jpg" },
+            { id: 12, name: "Bocachico sudado con coco", desc: "Arroz, ensalada, patacón, consomé y guarapo", price: 27000, category: "ejecutivo", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkp-_5mY02t23by4f6saPTWV4vVCN-Rhpxqg&s" },
+            { id: 13, name: "Tilapia roja", desc: "Arroz, ensalada, patacón, consomé y guarapo", price: 27000, category: "ejecutivo", img: "public/images/tilapia roja.PNG" },
+
+            // ===== MURANO Y MAR (14-33) =====
+            { id: 14, name: "Platero Murano", desc: "Corvinata ahumada 300 gr", price: 50000, category: "mar", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS27YRrXcDvgCgeZe3H-x6tQmkk9vLyHcJZ7Q&s" },
+            { id: 15, name: "Filete gratinado", desc: "Robalo o Mero 300 gr", price: 50000, category: "mar", img: "https://www.unacolombianaencalifornia.com/wp-content/uploads/2016/02/Ro%CC%81balo-gratinado-con-camarones-e1455165665276.jpg" },
+            { id: 16, name: "Milanesa", desc: "Robalo o Mero 300 gr", price: 50000, category: "mar", img: "https://media-cdn.tripadvisor.com/media/photo-s/1c/18/3d/8f/delicioso-filete-de-corvina.jpg" },
+            { id: 17, name: "Pargo platero", desc: "Pargo fresco a la plancha", price: 35000, category: "mar", img: "https://media-cdn.tripadvisor.com/media/photo-m/1280/1c/a0/05/5f/pargo-frito-todos-nuestros.jpg" },
+            { id: 18, name: "Robalo platero", desc: "Robalo fresco a la plancha", price: 35000, category: "mar", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx32kaaKtt9YMF1U1a4HZEgYT9iP1FLhGXmA&s" },
+            { id: 19, name: "Robalo posta", desc: "Robalo en posta", price: 35000, category: "mar", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6Uxwctro7bKvz7CfQcdq_xRIzsRCFDUfvIQ&s" },
+            { id: 20, name: "Sierra platera", desc: "Sierra fresca a la plancha", price: 35000, category: "mar", img: "https://media-cdn.tripadvisor.com/media/photo-i/18/87/5e/34/senora-sierra-frita-como.jpg" },
+            { id: 21, name: "Sierra posta", desc: "Sierra en posta", price: 35000, category: "mar", img: "https://i.pinimg.com/736x/49/5d/73/495d73161814c1bf2fdc5b0906ff343e.jpg" },
+            { id: 22, name: "Corvinata platera", desc: "Corvinata a la plancha", price: 35000, category: "mar", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEgTGWnSez2p5rQjidwRMvVgOMGpGxByZ_Sg&s" },
+            { id: 23, name: "Pescado sudado con coco", desc: "Pescado fresco con leche de coco", price: 40000, category: "mar", img: "https://i.ytimg.com/vi/qiesIIYhFEY/maxresdefault.jpg" },
+            { id: 24, name: "Sancocho de pescado", desc: "Sancocho tradicional de pescado", price: 45000, category: "mar", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQh4dIA49gUwyxOvPUA5A9MzKyNcG9CpHlIw&s" },
+            { id: 25, name: "Cazuela de marisco", desc: "Mezcla de mariscos en salsa cremosa", price: 50000, category: "mar", img: "https://images.aws.nestle.recipes/resized/2020_06_03T13_19_10_mrs_ImageRecipes_32094lrg_1080_850.jpg" },
+            { id: 26, name: "Tortilla de camarón", desc: "Con papas y ensalada", price: 45000, category: "mar", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt0XglrALuZb8-SozrrLPJUcYtcIU3kENo7A&s" },
+            { id: 27, name: "Ceviche de camarón 7oz", desc: "7 onzas con limón y especias", price: 25000, category: "mar", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhORbZWelV6Oki6WBQ4UhaT7SYGeOEXA4tRfJz34sMKhnZSXcAoXvj9XfhofePz3AgqGxytXM9SiYnSdmR-m_NVRDRq2JPqdFiAG4zM4fSL3t7PvVib2gGarlKp15BxT7fhNgq3pNtsVxk/w1200-h630-p-k-no-nu/ceviche+colombiano+con+patacones+6_.jpg" },
+            { id: 28, name: "Ceviche de camarón 9oz", desc: "9 onzas con limón y especias", price: 30000, category: "mar", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhORbZWelV6Oki6WBQ4UhaT7SYGeOEXA4tRfJz34sMKhnZSXcAoXvj9XfhofePz3AgqGxytXM9SiYnSdmR-m_NVRDRq2JPqdFiAG4zM4fSL3t7PvVib2gGarlKp15BxT7fhNgq3pNtsVxk/w1200-h630-p-k-no-nu/ceviche+colombiano+con+patacones+6_.jpg" },
+            { id: 29, name: "Ceviche con leche de tigre", desc: "9 onzas con leche de tigre", price: 35000, category: "mar", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCZxmHgIZOE-Y2cvfPMEsdtytOTJ8bw1sDMQ&s" },
+            { id: 30, name: "Arroz de camarones", desc: "Con papas y ensalada", price: 45000, category: "mar", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZk-gNpfDkoGkKLpGn3VT6jy9p6lHWIEvS3w&s" },
+            { id: 31, name: "Camarones al ajillo", desc: "Arroz, patacón y ensalada", price: 40000, category: "mar", img: "https://www.recetasnestlecam.com/sites/default/files/styles/recipe_detail_desktop_new/public/srh_recipes/a3edc0910e9c2e3c8a7670600542088a.jpg?itok=FNfc2KtE" },
+            { id: 32, name: "Camarones apanados", desc: "Arroz, patacón y ensalada", price: 40000, category: "mar", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThjoQFH7q1GoN93u_74oFa-pNaZ7o_-nTiaw&s" },
+            { id: 33, name: "Langostinos fritos", desc: "10 unidades con patacón", price: 50000, category: "mar", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIa8kuAXi_UJE1zPqyOtgwTHFskGznsVOToA&s" },
+
+            // ===== MURANO Y TIERRA (34-38) =====
+            { id: 34, name: "Osobuco en salsa de coco", desc: "Osobuco con salsa de coco", price: 30000, category: "tierra", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNpoz8gm0Rxbth1SVSNKMv96HanviVPPmuqQ&s" },
+            { id: 35, name: "Sancocho de morrillo", desc: "Sancocho tradicional", price: 22000, category: "tierra", img: "https://fisslercolombia.com/cdn/shop/articles/Sancocho_antioqueno_ad92d5ed-3645-4915-a58a-7e0b2a910b7b.jpg?v=1645881866" },
+            { id: 36, name: "Gallina guisada con coco", desc: "Gallina guisada", price: 30000, category: "tierra", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6P9mw9sKhhqFN5USFIOYCaM5OSb7QLGmSOg&s" },
+            { id: 37, name: "Mondongo", desc: "Con porción de arroz y ensalada", price: 20000, category: "tierra", img: "https://cloudfront-us-east-1.images.arcpublishing.com/elespectador/LCDPGSB5GNH5BHH6PCTQFY7M34.jpg" },
+            { id: 38, name: "Bandeja Paisa", desc: "Bandeja paisa tradicional", price: 50000, category: "tierra", img: "https://cloudfront-us-east-1.images.arcpublishing.com/infobae/7ZLBIEXDAFEUFB2MXROVEX2DHI.jpg" },
+
+            // ===== BEBIDAS - Jugos en agua (39-44) =====
+            { id: 39, name: "Jugo en agua - Mora", desc: "Jugo natural de mora", price: 7000, category: "bebidas", img: "https://i.pinimg.com/736x/f3/14/c8/f314c86ef1705fbe0b1c63c8d71e7e8e.jpg" },
+            { id: 40, name: "Jugo en agua - Maracuyá", desc: "Jugo natural de maracuyá", price: 7000, category: "bebidas", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-5hOli7SAbyOVDu0gXsPFyr4sB3cBzkjR0Q&s" },
+            { id: 41, name: "Jugo en agua - Fresa", desc: "Jugo natural de fresa", price: 7000, category: "bebidas", img: "https://cdn0.uncomo.com/es/posts/8/2/8/como_hacer_jugo_de_fresa_28828_600.jpg" },
+            { id: 42, name: "Jugo en agua - Guanábana", desc: "Jugo natural de guanábana", price: 7000, category: "bebidas", img: "https://www.recetasnestle.com.co/sites/default/files/inline-images/propiedades-guanabana-licuado-guanabana-naranja_0.jpg" },
+            { id: 43, name: "Jugo en agua - Mango", desc: "Jugo natural de mango", price: 7000, category: "bebidas", img: "https://editorialtelevisa.brightspotcdn.com/dims4/default/d080381/2147483647/strip/true/crop/920x920+460+0/resize/1000x1000!/quality/90/?url=https%3A%2F%2Fk2-prod-editorial-televisa.s3.us-east-1.amazonaws.com%2Fbrightspot%2F41%2F67%2F671ce553485794ed011230344e47%2Fjugo-mango-guayaba.jpg" },
+            { id: 44, name: "Jugo en agua - Borojó", desc: "Jugo natural de borojó", price: 7000, category: "bebidas", img: "https://cloudfront-us-east-1.images.arcpublishing.com/elespectador/CXPE4NPMVNHCVFQIX7IOVI6DFE.jpeg" },
+
+            // ===== BEBIDAS - Jugos en leche (45-50) =====
+            { id: 45, name: "Jugo en leche - Mora", desc: "Jugo de mora con leche", price: 9000, category: "bebidas", img: "https://www.recetasnestle.com.ec/sites/default/files/srh_recipes/7fa47a217e0b57e942b608640f747197.jpg" },
+            { id: 46, name: "Jugo en leche - Maracuyá", desc: "Jugo de maracuyá con leche", price: 9000, category: "bebidas", img: "https://www.recetasnestle.com.co/sites/default/files/srh_recipes/7ab85dfd8200dfc49fd1e96e9b5c2d02.jpg" },
+            { id: 47, name: "Jugo en leche - Fresa", desc: "Jugo de fresa con leche", price: 9000, category: "bebidas", img: "https://s3.amazonaws.com/static.realcaliforniamilk.com/media/recipes_2/simple-strawberry-smoothie.jpg" },
+            { id: 48, name: "Jugo en leche - Guanábana", desc: "Jugo de guanábana con leche", price: 9000, category: "bebidas", img: "https://www.recetasnestle.com.co/sites/default/files/2024-08/propiedades-guanabana-disfrutar-bebida_3.jpg" },
+            { id: 49, name: "Jugo en leche - Mango", desc: "Jugo de mango con leche", price: 9000, category: "bebidas", img: "https://images.ctfassets.net/naglem4vigsd/5WSAVZgzejVVe2ECX4ZrF6/b8a05f586740abdfd1ba36b3a8036296/mango_milkshake-en-us" },
+            { id: 50, name: "Jugo en leche - Borojó", desc: "Jugo de borojó con leche", price: 9000, category: "bebidas", img: "https://www.cocina-ecuatoriana.com/base/stock/Recipe/batido-de-borojo/batido-de-borojo_web.jpg" },
+
+            // ===== GASEOSAS (51-55) =====
+            { id: 51, name: "Coca-Cola", desc: "Gaseosa Coca-Cola", price: 5000, category: "bebidas", img: "https://mre-site-makro-colombia-test-webapp-slot.azurewebsites.net/imagesProducts/medias/121513_2_272.webp" },
+            { id: 52, name: "Soda", desc: "Gaseosa Soda", price: 5000, category: "bebidas", img: "https://burgerart.com.co/wp-content/uploads/2023/11/bretana-300ml.webp" },
+            { id: 53, name: "Gaseosas Postobón", desc: "Gaseosa Postobón", price: 5000, category: "bebidas", img: "https://www.postobon.com/sites/default/files/styles/848x600/public/salaprensa/gaseosaslata_.jpg?itok=YTMFhgXd" },
+            { id: 54, name: "Agua cielo en botella", desc: "Agua mineral", price: 3000, category: "bebidas", img: "https://exitocol.vteximg.com.br/arquivos/ids/28931314/Agua-CIELO-620-Mililitro-968126_a.jpg?v=638859657374970000" },
+            { id: 55, name: "Cola & Pola", desc: "Cola & Pola", price: 5000, category: "bebidas", img: "https://cdn1.totalcommerce.cloud/mercadozapatoca/product-image/es/cola-y-pola-lata-x330ml-1.webp" },
+
+            // ===== CERVEZAS (56-62) =====
+            { id: 56, name: "Aguila Negra", desc: "Cerveza Aguila Negra", price: 5000, category: "cervezas", img: "https://images.cdn-files-a.com/uploads/1646863/800_5bec230478e54.jpg" },
+            { id: 57, name: "Aguila Light", desc: "Cerveza Aguila Light", price: 5000, category: "cervezas", img: "https://static.wixstatic.com/media/ae02d4_2d52553b51674ef2b89b9196b62bf7d3~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg" },
+            { id: 58, name: "Pilsen", desc: "Cerveza Pilsen", price: 5000, category: "cervezas", img: "https://mercalan.com.co/wp-content/uploads/2024/10/Diseno-sin-titulo-2024-10-25T121243.772.png" },
+            { id: 59, name: "Poker", desc: "Cerveza Poker", price: 5000, category: "cervezas", img: "https://mistiendas.com.co/26229-large_default/cerveza-poker-botella-x-330ml.jpg" },
+            { id: 60, name: "Club Colombia Dorada", desc: "Cerveza Club Colombia Dorada", price: 6000, category: "cervezas", img: "https://eliasacostaycia.com.co/wp-content/uploads/2020/09/CLUB-COLOMBIA-DORADA-EN-LATA-X-355-ML.jpg" },
+            { id: 61, name: "Club Colombia Roja", desc: "Cerveza Club Colombia Roja", price: 6000, category: "cervezas", img: "https://s3.amazonaws.com/takami.co/CACHE/images/productimage/fe6fbd9918c8473fb972ad430ed5ae9e/w4tdmv5qlhp4tyn7xxaihg/c613687f8adb3b343275590bcf4c4658.jpg" },
+            { id: 62, name: "Coronita", desc: "Cerveza Coronita", price: 6000, category: "cervezas", img: "https://s3.amazonaws.com/takami.co/CACHE/images/productimage/c7db9e737ad244e8831f0ac04fe88024/c3osl9wnkeeomfnrpxga2t/be63a9cae904e08c5577b876cd8bf60c.jpg" },
+
+            // ===== MICHELADAS (63-67) =====
+            { id: 63, name: "Michelada de Soda", desc: "Michelada con soda", price: 12000, category: "micheladas", img: "https://bretana.com.co/wp-content/uploads/2024/11/bretana-clasica-michelada-910x1024.jpg" },
+            { id: 64, name: "Michelada de cerveza nacional", desc: "Michelada con cerveza nacional", price: 12000, category: "micheladas", img: "https://www.la-cocina-mexicana.com/base/stock/Recipe/michelada-mexicana/michelada-mexicana_web.jpg.webp" },
+            { id: 65, name: "Michelada de Maracuyá", desc: "Michelada con maracuyá", price: 15000, category: "micheladas", img: "https://i.ytimg.com/vi/we9JTXL68LE/oardefault.jpg?sqp=-oaymwEYCOADENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLD_az18XcqRPZ-RMnx9pW5OCYNKIg&usqp=CCk" },
+            { id: 66, name: "Michelada de frutos rojos", desc: "Michelada con frutos rojos", price: 15000, category: "micheladas", img: "https://i.pinimg.com/736x/66/02/08/6602081657b6e5ea6f77fd12643e8f32.jpg" },
+            { id: 67, name: "Michelada de tamarindo", desc: "Michelada con tamarindo", price: 15000, category: "micheladas", img: "https://frutiva.com/wp-content/uploads/2026/03/authentic-tamarind-michelada-frutiva-1024x572.webp" },
+
+            // ===== SODAS SABORIZADAS (68-76) =====
+            { id: 68, name: "Soda de frutos rojos", desc: "Fresa, uva, cereza", price: 12000, category: "sodas", img: "https://www.recetasnestle.com.mx/sites/default/files/srh_recipes/1386611454be086f829b11128b65fe40.jpg" },
+            { id: 69, name: "Soda de frutos amarillos", desc: "Piña, mango, naranja", price: 12000, category: "sodas", img: "https://images.rappi.com/products/1727713076842_1727713073367_1727713073921.jpg" },
+            { id: 70, name: "Soda de Maracuyá", desc: "Soda sabor maracuyá", price: 12000, category: "sodas", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXtWg5ySZk0iwe0lR75N70-qG2kltVW1x96w&s" },
+            { id: 71, name: "Soda de Tamarindo", desc: "Soda sabor tamarindo", price: 12000, category: "sodas", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX7XK5iAS0cJcUurq3G3-6TmXNl9QEJ1VBwg&s" },
+            { id: 72, name: "Soda de Fresa", desc: "Soda sabor fresa", price: 12000, category: "sodas", img: "https://cdn7.kiwilimon.com/recetaimagen/41466/960x640/56568.jpg.jpg" },
+            { id: 73, name: "Soda de Cereza", desc: "Soda sabor cereza", price: 12000, category: "sodas", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRNdF20-9sQhCZ0l9r4DrmpjrSOjfC4aI-JA&s" },
+            { id: 74, name: "Limonada de coco", desc: "Limonada con toque de coco", price: 12000, category: "sodas", img: "https://k-listo.com/wp-content/uploads/2020/10/LIMONADA_COCO.jpg" },
+            { id: 75, name: "Limonada de Hierbabuena", desc: "Limonada con toque de hierbabuena", price: 12000, category: "sodas", img: "https://lepalito.com/wp-content/uploads/2024/05/Limonada-de-hierbabuena-scaled.webp" },
+            { id: 76, name: "Limonada natural", desc: "Limonada natural", price: 12000, category: "sodas", img: "https://images.getrecipekit.com/20250725094715-como-hacer-limonada.webp?aspect_ratio=1:1&quality=90&" },
+
+            // ===== POSTRES (77-78) =====
+            { id: 77, name: "Tres leches de coco", desc: "Esponjoso pastel de coco bañado en tres leches", price: 18000, category: "postres", img: "https://www.goya.com/wp-content/uploads/2023/10/coconut-tres-leches-cake.jpg" },
+            { id: 78, name: "Cocadas blancas", desc: "Deliciosas cocadas de leche caseras", price: 15000, category: "postres", img: "https://cdn0.recetasgratis.net/es/posts/1/4/0/cocadas_blancas_con_leche_condensada_64041_600.jpg" }
+        ];
+
+        // ===================== FUNCIONES DEL CARRITO =====================
+        function getCart() {
+            return JSON.parse(localStorage.getItem('murano_cart')) || [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('murano_cart', JSON.stringify(cart));
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountSpan = document.getElementById('cartCountHeader');
+            if (cartCountSpan) cartCountSpan.textContent = count;
+        }
+
+        function addToCart(id) {
+            const cart = getCart();
+            const item = menuData.find(p => p.id === id);
+            const existing = cart.find(c => c.id === id);
+            
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            saveCart(cart);
+            updateCartCount();
+            
+            const btn = document.querySelector(`button[onclick="addToCart(${id})"]`);
+            if (btn) {
+                btn.innerHTML = '✓';
+                btn.style.background = '#4CAF50';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fa-solid fa-plus"></i>';
+                    btn.style.background = 'linear-gradient(135deg, #d4af37, #f0d48c)';
+                }, 800);
+            }
+        }
+
+        function renderMenu(category = 'all') {
+            const container = document.getElementById('menuContainer');
+            const items = category === 'all' ? menuData : menuData.filter(item => item.category === category);
+            
+            if (items.length === 0) {
+                container.innerHTML = '<p style="color: rgba(255,255,255,0.7); text-align: center;">No hay platos en esta categoría</p>';
+                return;
+            }
+            
+            container.innerHTML = items.map(item => `
+                <div class="menu-card">
+                    <img src="${item.img}" class="menu-img" alt="${item.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x150?text=${item.name}'">
+                    <div class="menu-content">
+                        <h6>${item.name}</h6>
+                        <small>${item.desc}</small>
+                        <div class="menu-footer">
+                            <span class="price-tag">$${item.price.toLocaleString()}</span>
+                            <button class="btn-add" onclick="addToCart(${item.id})">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Event listeners para filtros
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderMenu(this.dataset.filter);
+            });
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+            updateCartCount();
+        });
+    </script>
+
+</body>
+</html>

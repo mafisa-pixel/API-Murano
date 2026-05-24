@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murano - Sobre Nosotros</title>
+    <!-- FontAwesome, Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #0d3f56;
+            --secondary: #d4af37;
+            --surface: rgba(255, 255, 255, 0.95);
+            --text: #102830;
+            --muted: #617d88;
+            --shadow: 0 18px 50px rgba(13,63,86,0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #0c2f45 0%, #1f4e67 30%, #a5c6d8 85%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle at 20% 15%, rgba(212,175,55,0.08) 0%, transparent 20%),
+                              radial-gradient(circle at 80% 25%, rgba(13,63,86,0.08) 0%, transparent 18%),
+                              radial-gradient(circle at 50% 80%, rgba(10,107,134,0.06) 0%, transparent 25%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ===== NAVBAR ESTILO MURANO ===== */
+        header {
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(10, 43, 59, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--secondary);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-inner {
+            width: min(1180px, calc(100% - 30px));
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: #f9f1c9;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: rgba(249,241,201,0.9);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(249,241,201,0.9);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.25s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-reserve {
+            background: #FFFFFF;
+            border-radius: 40px;
+            padding: 8px 24px;
+            font-weight: 700;
+            border: none;
+            transition: all 0.4s;
+            color: #0A2B3B;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(212, 175, 55, 0.3);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-reserve:hover {
+            transform: translateY(-3px);
+            background: #FFFFFF;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 0 3px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .container {
+            width: min(1180px, calc(100% - 30px));
+            margin: 0 auto;
+            padding: 40px 0 60px;
+        }
+
+        /* ===== HERO NOSOTROS ===== */
+        .hero-nosotros {
+            background: linear-gradient(135deg, rgba(10, 43, 59, 0.85), rgba(26, 109, 122, 0.75));
+            border-radius: 48px;
+            padding: 60px 50px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin-bottom: 50px;
+        }
+
+        .hero-nosotros::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212,175,55,0.08), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-nosotros::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-nosotros h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-nosotros h1 span {
+            color: var(--secondary);
+        }
+
+        .hero-nosotros p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-nosotros .divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), transparent);
+            margin: 20px 0 25px;
+        }
+
+        /* ===== SECCIÓN HISTORIA ===== */
+        .historia-section {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin-bottom: 40px;
+        }
+
+        .historia-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .historia-section h2 span {
+            color: var(--secondary);
+        }
+
+        .historia-section p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #385b6b;
+        }
+
+        .historia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .historia-imagen {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 3px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .historia-imagen img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .historia-texto {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .historia-texto .destacado {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            border-left: 4px solid var(--secondary);
+            padding-left: 20px;
+        }
+
+        .historia-texto .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .historia-texto .stats div {
+            text-align: center;
+        }
+
+        .historia-texto .stats .numero {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .historia-texto .stats .etiqueta {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* ===== SECCIÓN VALORES ===== */
+        .valores-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .valor-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .valor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .valor-card .icono {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .valor-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .valor-card p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .historia-grid {
+                grid-template-columns: 1fr;
+            }
+            .historia-imagen img {
+                height: 300px;
+            }
+            .valores-section {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero-nosotros {
+                padding: 40px 30px;
+            }
+            .hero-nosotros h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                gap: 14px;
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .nav-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .valores-section {
+                grid-template-columns: 1fr;
+            }
+            .historia-section {
+                padding: 30px 20px;
+            }
+            .historia-texto .stats {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            .hero-nosotros h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-nosotros {
+                padding: 30px 20px;
+                border-radius: 30px;
+            }
+            .hero-nosotros h1 {
+                font-size: 1.8rem;
+            }
+            .historia-section {
+                padding: 20px 15px;
+                border-radius: 24px;
+            }
+            .historia-section h2 {
+                font-size: 1.8rem;
+            }
+            .valor-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ESTILO MURANO ===== -->
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                Murano<span>RESTAURANTE-BAR</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="menu.html">Menú</a>
+                <a href="nosotros.html" class="active">Nosotros</a>
+                <a href="reservas.html">Reservas</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main class="container">
+        
+        <!-- HERO NOSOTROS -->
+        <section class="hero-nosotros">
+            <h1>Descubre <span>Murano</span></h1>
+            <div class="divider"></div>
+            <p>Donde el mar se encuentra con la tradición y la elegancia. En Murano Restaurante-Bar, cada plato es una obra de arte inspirada en las costas más hermosas, elaborada con pasión y los ingredientes más frescos.</p>
+        </section>
+
+        <!-- HISTORIA -->
+        <section class="historia-section">
+            <div class="historia-grid">
+                <div class="historia-imagen">
+                    <img src="public/images/Samufondo.jpeg" alt="Equipo Murano">
+                </div>
+                <div class="historia-texto">
+                    <h2>Nuestra <span>Historia</span></h2>
+                    <p class="destacado">Un viaje culinario desde el corazón del mar.</p>
+                    <p>Restaurante • Bar Murano</p>
+                    <p>Nace de la fe y la unión de una familia.
+Con una combinación perfecta donde la cocina es un arte y cada mesa es una extensión de nuestra propia familia. ¡Gracias por ser parte de nuestra historia! 
+...celebramos esa unión, ese esfuerzo y el deseo de ofrecerte una experiencia gastronómica exquisita, fresca y con auténtico sabor a hogar. ¡Bienvenidos!</p>
+                    <div class="stats">
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VALORES -->
+        <section class="valores-section">
+            <div class="valor-card">
+                <span class="icono" style="color: #0a6b86;"></span>
+                <h4>Frescura</h4>
+                <p>Pescados y mariscos llegados directamente desde la costa, seleccionados cada día para garantizar la máxima calidad.</p>
+            </div>
+            <div class="valor-card">
+                <span class="icono" style="color: #c94c4c;"></span>
+                <h4>Tradición</h4>
+                <p>Recetas clásicas con técnicas modernas para realzar los sabores, respetando la esencia de la cocina costera.</p>
+            </div>
+            <div class="valor-card">
+                <span class="icono" style="color: #d4af37;"></span>
+                <h4>Calidez</h4>
+                <p>Un ambiente acogedor y elegante para compartir momentos inolvidables con familiares y amigos.</p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

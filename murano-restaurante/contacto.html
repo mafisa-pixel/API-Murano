@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murano - Contacto</title>
+    <!-- FontAwesome, Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #0d3f56;
+            --secondary: #d4af37;
+            --surface: rgba(255, 255, 255, 0.95);
+            --text: #102830;
+            --muted: #617d88;
+            --shadow: 0 18px 50px rgba(13,63,86,0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #0c2f45 0%, #1f4e67 30%, #a5c6d8 85%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle at 20% 15%, rgba(212,175,55,0.08) 0%, transparent 20%),
+                              radial-gradient(circle at 80% 25%, rgba(13,63,86,0.08) 0%, transparent 18%),
+                              radial-gradient(circle at 50% 80%, rgba(10,107,134,0.06) 0%, transparent 25%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ===== NAVBAR ESTILO MURANO ===== */
+        header {
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(10, 43, 59, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--secondary);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-inner {
+            width: min(1180px, calc(100% - 30px));
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: #f9f1c9;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: rgba(249,241,201,0.9);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(249,241,201,0.9);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.25s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .container {
+            width: min(1180px, calc(100% - 30px));
+            margin: 0 auto;
+            padding: 40px 0 60px;
+        }
+
+        /* ===== HERO CONTACTO ===== */
+        .hero-contacto {
+            background: linear-gradient(135deg, rgba(10, 43, 59, 0.85), rgba(26, 109, 122, 0.75));
+            border-radius: 48px;
+            padding: 40px 50px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .hero-contacto::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212,175,55,0.08), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-contacto h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-contacto h1 span {
+            color: var(--secondary);
+        }
+
+        .hero-contacto p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-contacto .divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), transparent);
+            margin: 15px auto 20px;
+        }
+
+        /* ===== CONTENEDOR CENTRADO PARA LA TARJETA ===== */
+        .centered-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+        }
+
+        /* ===== TARJETA DE INFORMACIÓN CENTRADA ===== */
+        .info-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .info-card .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(13,63,86,0.06);
+        }
+
+        .info-card .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-card .info-item .icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .info-card .info-item .content h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .info-card .info-item .content p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .info-card .info-item .content p span {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .message.success {
+            background: rgba(47, 138, 82, 0.1);
+            color: #2f8a52;
+            border: 1px solid rgba(47, 138, 82, 0.3);
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(201, 76, 76, 0.1);
+            color: #c94c4c;
+            border: 1px solid rgba(201, 76, 76, 0.3);
+            display: block;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--secondary), #f0d48c);
+            color: #08222f;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4);
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0A2B3B;
+            color: #CDE8F0;
+            padding: 25px 0;
+            border-top: 2px solid var(--secondary);
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-contacto {
+                padding: 30px 25px;
+            }
+            .hero-contacto h1 {
+                font-size: 2.5rem;
+            }
+            .info-card {
+                padding: 30px;
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                gap: 14px;
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .hero-contacto {
+                padding: 25px 18px;
+                border-radius: 30px;
+            }
+            .hero-contacto h1 {
+                font-size: 2rem;
+            }
+            .info-card {
+                padding: 25px 20px;
+                border-radius: 24px;
+                max-width: 450px;
+            }
+            .info-card .info-item {
+                padding: 14px 0;
+            }
+            .info-card .info-item .icon {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+                font-size: 1rem;
+            }
+            .btn-submit {
+                padding: 12px 30px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-contacto {
+                padding: 20px 15px;
+                border-radius: 24px;
+            }
+            .hero-contacto h1 {
+                font-size: 1.6rem;
+            }
+            .info-card {
+                padding: 20px 15px;
+                border-radius: 20px;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ESTILO MURANO ===== -->
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                Murano<span>RESTAURANTE-BAR</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="menu.html">Menú</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="reservas.html">Reservas</a>
+                <a href="contacto.html" class="active">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main>
+        
+        <!-- HERO CONTACTO -->
+        <section class="hero-contacto">
+            <h1>Contácta<span>nos</span></h1>
+            <div class="divider"></div>
+            <p>Estamos aquí para escucharte. Comunícate con nosotros y déjanos saber cómo podemos hacer de tu experiencia en Murano algo inolvidable.</p>
+        </section>
+
+        <!-- CONTENEDOR CENTRADO PARA LA TARJETA -->
+        <div class="centered-wrapper">
+            <div class="info-card">
+                <div class="info-item">
+                    <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="content">
+                        <h5>Visítanos</h5>
+                        <p>Frente de playa dulce, diagonal al cangrejo, Carrera1#104-236 Barrio Santa fe la playa, Turbo, Antioquia</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="content">
+                        <h5>Llámanos</h5>
+                        <p><span>Cel:</span> +57 314 6311092</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="icon"><i class="fa-regular fa-clock"></i></div>
+                    <div class="content">
+                        <h5>Horario</h5>
+                        <p><span>Lun a Vie:</span> 09:00 AM - 06:00 PM<br>
+                           <span>Sábados:</span> 09:00 AM - 06:00 PM<br>
+                           <span>Domingos:</span> 09:00 AM - 06:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        console.log('✅ Página de contacto cargada');
+    </script>
+
+</body>
+</html>

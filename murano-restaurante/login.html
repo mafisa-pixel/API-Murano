@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Murano</title>
+    <link rel="stylesheet" href="public/css/style.css">
+    <style>
+        /* Estilos adicionales para el mensaje */
+        .message {
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: none;
+        }
+        .message.success {
+            background: rgba(47, 138, 82, 0.1);
+            color: #2f8a52;
+            border: 1px solid rgba(47, 138, 82, 0.3);
+            display: block;
+        }
+        .message.error {
+            background: rgba(201, 76, 76, 0.1);
+            color: #c94c4c;
+            border: 1px solid rgba(201, 76, 76, 0.3);
+            display: block;
+        }
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s ease-in-out infinite;
+            margin-right: 8px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .button-primary:disabled, .button-outline:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        /* Estilos adicionales para el formulario */
+        .hero-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .hero-info {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .small-text {
+            color: #617d88;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+        .hero-info h1 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #0d3f56;
+            font-size: 2rem;
+            margin: 8px 0;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .button-primary {
+            background: linear-gradient(135deg, #d4af37, #f0d48c);
+            color: #08222f;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        .button-outline {
+            border: 2px solid rgba(13,63,86,0.2);
+            background: transparent;
+            color: #0d3f56;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: inline-block;
+            flex: 1;
+            text-decoration: none;
+        }
+        .button-outline:hover {
+            border-color: #0d3f56;
+            background: rgba(13,63,86,0.05);
+        }
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #0d3f56;
+            font-size: 0.9rem;
+        }
+        .form-group input {
+            border: 2px solid rgba(13,63,86,0.08);
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <div class="brand">Murano<span>RESTAURANTE-BAR</span></div>
+        </div>
+    </header>
+
+    <div class="container" style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+        <div class="hero-card" style="max-width: 480px; width: 100%;">
+            <div class="hero-info">
+                <div>
+                    <p class="small-text">Restaurante Bar Murano</p>
+                    <h1>Bienvenido a Murano</h1>
+                    <p>Inicia sesión para explorar el menú del mar o acceder al panel de administración.</p>
+                </div>
+                <div id="login-message" class="message"></div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="login-email">Correo electrónico</label>
+                    <input id="login-email" type="email" placeholder="usuario@ejemplo.com" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input id="login-password" type="password" placeholder="******" autocomplete="current-password">
+                </div>
+                <div class="hero-actions">
+                    <button class="button-primary" id="login-client-btn">Ingresar como Cliente</button>
+                    <button class="button-outline" id="login-admin-btn">Ingresar como Administrador</button>
+                </div>
+                <p class="small-text" style="text-align: center; margin-top: 16px;">
+                    ¿No tienes cuenta? 
+                    <a href="register.html" style="color: #d4af37; text-decoration: none; font-weight: 600;">Regístrate</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================
+        // LOGIN - CONEXIÓN CON BACKEND SPRING BOOT
+        // =====================================================
+        
+        const API_URL = 'http://localhost:8080/api';
+        
+        // ===== FUNCIÓN PARA MOSTRAR MENSAJES =====
+        function showMessage(message, type = 'success') {
+            const msgDiv = document.getElementById('login-message');
+            msgDiv.textContent = message;
+            msgDiv.className = `message ${type}`;
+            setTimeout(() => {
+                msgDiv.style.display = 'none';
+            }, 4000);
+        }
+        
+        // ===== FUNCIÓN PARA DESHABILITAR BOTONES =====
+        function setButtonsLoading(loading) {
+            const clientBtn = document.getElementById('login-client-btn');
+            const adminBtn = document.getElementById('login-admin-btn');
+            if (loading) {
+                clientBtn.disabled = true;
+                adminBtn.disabled = true;
+                clientBtn.innerHTML = '<span class="spinner"></span> Verificando...';
+                adminBtn.innerHTML = '<span class="spinner"></span> Verificando...';
+            } else {
+                clientBtn.disabled = false;
+                adminBtn.disabled = false;
+                clientBtn.innerHTML = 'Ingresar como Cliente';
+                adminBtn.innerHTML = 'Ingresar como Administrador';
+            }
+        }
+        
+        // ===== LOGIN CON BACKEND =====
+        async function realizarLogin(email, password) {
+            try {
+                console.log('📡 Enviando petición a:', `${API_URL}/login`);
+                console.log('📧 Email:', email);
+                
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const resultado = await response.json();
+                console.log('📥 Respuesta del backend:', resultado);
+                
+                return resultado;
+            } catch(error) {
+                console.error('❌ Error de conexión:', error);
+                return {
+                    success: false,
+                    mensaje: '❌ Error de conexión con el servidor. ¿El backend está corriendo?'
+                };
+            }
+        }
+        
+        // ===== MANEJAR LOGIN CLIENTE =====
+        async function handleClientLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            
+            if (!email || !password) {
+                showMessage('⚠️ Ingresa correo y contraseña.', 'error');
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                showMessage('⚠️ Ingresa un correo electrónico válido.', 'error');
+                return;
+            }
+            
+            setButtonsLoading(true);
+            
+            const resultado = await realizarLogin(email, password);
+            
+            if (resultado.success) {
+                const userData = {
+                    nombre: resultado.usuario,
+                    email: email,
+                    rol: resultado.rol || 'cliente',
+                    id: resultado.id
+                };
+                localStorage.setItem('usuario', JSON.stringify(userData));
+                showMessage(`✅ ${resultado.mensaje}`, 'success');
+                
+                setTimeout(() => {
+                    if (resultado.rol === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                }, 1000);
+            } else {
+                showMessage(`❌ ${resultado.mensaje || 'Credenciales incorrectas'}`, 'error');
+                setButtonsLoading(false);
+            }
+        }
+        
+        // ===== MANEJAR LOGIN ADMIN =====
+        async function handleAdminLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            
+            if (!email || !password) {
+                showMessage('⚠️ Ingresa correo y contraseña.', 'error');
+                return;
+            }
+            
+            setButtonsLoading(true);
+            
+            // Verificar en la base de datos (debe tener rol 'admin')
+            const resultado = await realizarLogin(email, password);
+            
+            if (resultado.success && resultado.rol === 'admin') {
+                const adminUser = {
+                    nombre: resultado.usuario,
+                    email: email,
+                    rol: 'admin'
+                };
+                localStorage.setItem('usuario', JSON.stringify(adminUser));
+                showMessage(`✅ ${resultado.mensaje}`, 'success');
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 1000);
+            } else {
+                showMessage('❌ Credenciales de administrador incorrectas.', 'error');
+                setButtonsLoading(false);
+            }
+        }
+        
+        // ===== VERIFICAR SESIÓN EXISTENTE =====
+        function verificarSesionExistente() {
+            const usuarioActual = localStorage.getItem('usuario');
+            if (usuarioActual && !window.location.pathname.includes('login.html')) {
+                try {
+                    const user = JSON.parse(usuarioActual);
+                    if (user.rol === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                } catch(e) {
+                    console.error('Error al parsear usuario:', e);
+                }
+            }
+        }
+        
+        // ===== AGREGAR USUARIO ADMIN A LA BD (si no existe) =====
+        async function crearAdminSiNoExiste() {
+            try {
+                // Verificar si ya existe el admin
+                const response = await fetch(`${API_URL}/usuarios`);
+                const usuarios = await response.json();
+                const adminExiste = usuarios.some(u => u.email === 'admin@murano.com');
+                
+                if (!adminExiste) {
+                    // Crear admin
+                    await fetch(`${API_URL}/registro`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            nombre: 'Administrador',
+                            email: 'admin@murano.com',
+                            password: 'admin123',
+                            rol: 'admin'
+                        })
+                    });
+                    console.log('✅ Usuario admin creado automáticamente');
+                }
+            } catch(e) {
+                console.log('No se pudo verificar/crear admin:', e);
+            }
+        }
+        
+        // ===== EVENT LISTENERS =====
+        document.getElementById('login-client-btn').addEventListener('click', handleClientLogin);
+        document.getElementById('login-admin-btn').addEventListener('click', handleAdminLogin);
+        
+        // Permitir login con Enter
+        document.getElementById('login-password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleClientLogin();
+            }
+        });
+        
+        document.getElementById('login-email').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleClientLogin();
+            }
+        });
+        
+        // Inicializar
+        verificarSesionExistente();
+        crearAdminSiNoExiste();
+        
+        console.log('✅ Login page loaded');
+        console.log('📡 API URL:', API_URL);
+    </script>
+</body>
+</html>

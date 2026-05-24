@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Murano</title>
+    <link rel="stylesheet" href="public/css/style.css">
+    <style>
+        .message {
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: none;
+        }
+        .message.success {
+            background: rgba(47, 138, 82, 0.1);
+            color: #2f8a52;
+            border: 1px solid rgba(47, 138, 82, 0.3);
+        }
+        .message.error {
+            background: rgba(201, 76, 76, 0.1);
+            color: #c94c4c;
+            border: 1px solid rgba(201, 76, 76, 0.3);
+        }
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s ease-in-out infinite;
+            margin-right: 8px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <div class="brand">Murano<span>RESTAURANTE-BAR</span></div>
+        </div>
+    </header>
+
+    <div class="container" style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+        <div class="hero-card" style="max-width: 480px; width: 100%;">
+            <div class="hero-info">
+                <div>
+                    <p class="small-text">Nuevo navegante</p>
+                    <h1>Regístrate</h1>
+                    <p>Crea tu cuenta como cliente para disfrutar del menú del restaurante Murano.</p>
+                </div>
+                <div id="register-message" class="message"></div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="register-name">Nombre completo</label>
+                    <input id="register-name" type="text" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Correo electrónico</label>
+                    <input id="register-email" type="email" placeholder="usuario@ejemplo.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Contraseña</label>
+                    <input id="register-password" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirmar contraseña</label>
+                    <input id="register-confirm" type="password" placeholder="Repite la contraseña" autocomplete="new-password">
+                </div>
+                <div class="hero-actions">
+                    <button class="button-primary" id="register-btn">Crear cuenta</button>
+                    <a href="login.html" class="button-outline" style="text-decoration: none; padding: 12px 24px; text-align: center;">Volver al login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURACIÓN =====
+        const API_URL = 'http://localhost:8080/api';
+        
+        // ===== ELEMENTOS =====
+        const registerBtn = document.getElementById('register-btn');
+        const registerNameInput = document.getElementById('register-name');
+        const registerEmailInput = document.getElementById('register-email');
+        const registerPasswordInput = document.getElementById('register-password');
+        const registerConfirmInput = document.getElementById('register-confirm');
+        const registerMessage = document.getElementById('register-message');
+
+        function showMessage(text, type) {
+            registerMessage.textContent = text;
+            registerMessage.className = `message ${type}`;
+            registerMessage.style.display = 'block';
+            setTimeout(() => registerMessage.style.display = 'none', 4000);
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        async function handleRegister() {
+            const nombre = registerNameInput.value.trim();
+            const email = registerEmailInput.value.trim();
+            const password = registerPasswordInput.value;
+            const confirm = registerConfirmInput.value;
+
+            // Validaciones
+            if (!nombre || !email || !password || !confirm) {
+                showMessage('⚠️ Todos los campos son obligatorios.', 'error');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showMessage('⚠️ Ingresa un correo electrónico válido.', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage('⚠️ La contraseña debe tener al menos 6 caracteres.', 'error');
+                return;
+            }
+            
+            if (password !== confirm) {
+                showMessage('⚠️ Las contraseñas no coinciden.', 'error');
+                return;
+            }
+
+            // Deshabilitar botón y mostrar loading
+            registerBtn.disabled = true;
+            registerBtn.innerHTML = '<span class="spinner"></span> Registrando...';
+
+            try {
+                console.log('Enviando registro:', { nombre, email, password });
+                
+                const response = await fetch(`${API_URL}/registro`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, email, password })
+                });
+
+                const data = await response.json();
+                console.log('Respuesta del backend:', data);
+
+                if (data.status === 'success') {
+                    showMessage('✅ ' + data.mensaje, 'success');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                } else {
+                    showMessage('❌ ' + (data.mensaje || data.error || 'Error al registrar'), 'error');
+                    registerBtn.disabled = false;
+                    registerBtn.innerHTML = 'Crear cuenta';
+                }
+            } catch (error) {
+                console.error('Error de conexión:', error);
+                showMessage('❌ Error de conexión con el servidor. ¿El backend está corriendo?', 'error');
+                registerBtn.disabled = false;
+                registerBtn.innerHTML = 'Crear cuenta';
+            }
+        }
+
+        // Event listeners
+        registerBtn.addEventListener('click', handleRegister);
+        
+        // Permitir registro con Enter
+        const inputs = [registerNameInput, registerEmailInput, registerPasswordInput, registerConfirmInput];
+        inputs.forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleRegister();
+                }
+            });
+        });
+        
+        console.log('✅ Register page loaded');
+        console.log('📡 API URL:', API_URL);
+    </script>
+</body>
+</html>
